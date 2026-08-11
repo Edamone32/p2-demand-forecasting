@@ -1,0 +1,141 @@
+C:\Users\tagor\OneDrive\Desktop\Placements\projects\p2-demand-forecasting\src\data.py:63: PerformanceWarning: indexing past lexsort depth may impact performance.
+  s = pl.loc[(store, item)]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\tagor\AppData\Local\Programs\Python\Python314\Lib\site-packages\huggingface_hub\file_download.py:141: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\tagor\.cache\huggingface\hub\models--amazon--chronos-t5-small. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+300 series x 1200 days, horizon 28, 3 rolling-origin folds
+  fold 1: train d_1..d_1116  test d_1117..d_1144   (2016-01-22 .. 2016-02-18)
+  fold 2: train d_1..d_1144  test d_1145..d_1172   (2016-02-19 .. 2016-03-17)
+  fold 3: train d_1..d_1172  test d_1173..d_1200   (2016-03-18 .. 2016-04-14)
+
+building lag/rolling/price features for the GBM arm ...
+  360,000 rows x 33 features (0.4s)
+
+======================================================================
+FOLD 1
+======================================================================
+  seasonal_naive   WRMSSE 1.0011  MASE 0.9708  (  0.0s)
+  naive_mean       WRMSSE 0.7534  MASE 0.8278  (  0.0s)
+  ets              WRMSSE 0.7598  MASE 0.7609  ( 14.0s)
+  croston          WRMSSE 0.7550  MASE 0.9439  (  0.1s)
+  tsb              WRMSSE 0.7520  MASE 0.8333  (  0.1s)
+  lightgbm         WRMSSE 0.7394  MASE 0.8068  (  7.5s)
+  lightgbm_l2      WRMSSE 0.7470  MASE 0.8833   <- objective ablation (L2 vs Tweedie)
+  lstm            training ...
+      epoch  1/8  L1(scaled log) 0.2792
+      epoch  2/8  L1(scaled log) 0.2777
+      epoch  3/8  L1(scaled log) 0.2619
+      epoch  4/8  L1(scaled log) 0.2505
+      epoch  5/8  L1(scaled log) 0.2510
+      epoch  6/8  L1(scaled log) 0.2485
+      epoch  7/8  L1(scaled log) 0.2434
+      epoch  8/8  L1(scaled log) 0.2429
+  lstm             WRMSSE 0.7993  MASE 0.6638  (153.2s)
+Loading weights:   0%|          | 0/131 [00:00<?, ?it/s]Loading weights: 100%|##########| 131/131 [00:00<00:00, 5730.88it/s]
+  chronos          WRMSSE 0.8044  MASE 0.6940  (341.2s)
+
+======================================================================
+FOLD 2
+======================================================================
+  seasonal_naive   WRMSSE 1.0095  MASE 0.8949  (  0.0s)
+  naive_mean       WRMSSE 0.6800  MASE 0.7905  (  0.0s)
+  ets              WRMSSE 0.6840  MASE 0.7045  ( 16.5s)
+  croston          WRMSSE 0.6786  MASE 0.9000  (  0.2s)
+  tsb              WRMSSE 0.6779  MASE 0.7850  (  0.4s)
+  lightgbm         WRMSSE 0.6683  MASE 0.7818  ( 17.7s)
+  lstm            training ...
+      epoch  1/8  L1(scaled log) 0.2647
+      epoch  2/8  L1(scaled log) 0.2555
+      epoch  3/8  L1(scaled log) 0.2509
+      epoch  4/8  L1(scaled log) 0.2476
+      epoch  5/8  L1(scaled log) 0.2458
+      epoch  6/8  L1(scaled log) 0.2430
+      epoch  7/8  L1(scaled log) 0.2416
+      epoch  8/8  L1(scaled log) 0.2415
+  lstm             WRMSSE 0.7046  MASE 0.5963  (310.2s)
+Loading weights:   0%|          | 0/131 [00:00<?, ?it/s]Loading weights: 100%|##########| 131/131 [00:00<00:00, 2022.56it/s]
+  chronos          WRMSSE 0.7201  MASE 0.6224  (916.1s)
+
+======================================================================
+FOLD 3
+======================================================================
+  seasonal_naive   WRMSSE 0.9411  MASE 0.9081  (  0.0s)
+  naive_mean       WRMSSE 0.6885  MASE 0.7664  (  0.0s)
+  ets              WRMSSE 0.6950  MASE 0.7083  ( 50.7s)
+  croston          WRMSSE 0.6887  MASE 0.9098  (  0.6s)
+  tsb              WRMSSE 0.6877  MASE 0.7760  (  1.0s)
+  lightgbm         WRMSSE 0.6802  MASE 0.7838  ( 58.7s)
+  lstm            training ...
+      epoch  1/8  L1(scaled log) 0.2678
+      epoch  2/8  L1(scaled log) 0.2554
+      epoch  3/8  L1(scaled log) 0.2471
+      epoch  4/8  L1(scaled log) 0.2458
+      epoch  5/8  L1(scaled log) 0.2428
+      epoch  6/8  L1(scaled log) 0.2416
+      epoch  7/8  L1(scaled log) 0.2413
+      epoch  8/8  L1(scaled log) 0.2413
+  lstm             WRMSSE 0.7136  MASE 0.6004  (534.5s)
+Loading weights:   0%|          | 0/131 [00:00<?, ?it/s]Loading weights: 100%|##########| 131/131 [00:00<00:00, 2616.63it/s]
+  chronos          WRMSSE 0.7323  MASE 0.6304  (501.3s)
+
+======================================================================
+BENCHMARK — mean over 3 rolling-origin folds
+======================================================================
+                  wrmsse  wrmsse_sd   mase   rmse    bias  pct_beating_naive  seconds
+arm                                                                                  
+lightgbm          0.6960     0.0381 0.7908 4.1271 -0.1118             0.9144  27.9536
+tsb               0.7059     0.0402 0.7981 4.1021 -0.0085             0.9144   0.5258
+naive_mean        0.7073     0.0402 0.7949 4.0906 -0.0079             0.9089   0.0236
+croston           0.7074     0.0415 0.9179 4.1429  0.1413             0.9056   0.2772
+ets               0.7130     0.0410 0.7246 4.1918 -0.5248             0.9000  27.0612
+lstm              0.7392     0.0523 0.6202 4.3130 -0.7945             0.8633 332.6596
+lightgbm_l2       0.7470        NaN 0.8833 3.3912  0.0352             0.9033   7.4909
+chronos_zeroshot  0.7523     0.0455 0.6489 4.3742 -0.6353             0.8667 586.1957
+seasonal_naive    0.9839     0.0373 0.9246 5.0309 -0.0059             0.6867   0.0249
+
+winner: lightgbm (WRMSSE 0.6960)
+LSTM vs LightGBM: +6.2% WRMSSE at 11.9x the training cost
+
+======================================================================
+WHY NOT MAPE
+======================================================================
+  MAPE with the zeros in            inf
+  MAPE after dropping zero-actuals  76.4%  — but that silently discards 63.1% of the test set,
+    and the discarded part is exactly the hard part.
+  sMAPE                             153.2%  (defined, but saturates at 200%)
+
+======================================================================
+HIERARCHICAL RECONCILIATION (last fold)
+======================================================================
+  338 nodes (300 bottom + 38 aggregate)
+  fitting per-node ETS base forecasts ...
+             method  coherence_error  rmsse_total  rmsse_store  rmsse_dept  rmsse_bottom
+base (unreconciled)           2.9708       0.9085       0.7721      0.7882        0.5933
+          bottom_up           0.0000       1.6485       1.2682      1.1071        0.5933
+                ols           0.0000       0.9144       0.7718      0.7911        0.7482
+         wls_struct           0.0000       0.9663       0.7921      0.7934        0.7130
+        mint_shrink           0.0000       0.9699       0.7975      0.7965        0.5917
+
+  coherence_error is the mean gap between an aggregate forecast and
+  the sum of its children. Every reconciliation method drives it to 0;
+  the unreconciled row shows how large the inconsistency was.
+
+======================================================================
+QUANTILE FORECASTS (last fold, LightGBM pinball objective)
+======================================================================
+ quantile  pinball_loss  empirical_coverage  coverage_gap
+   0.5000        0.6017              0.6883        0.1883
+   0.6700        0.6801              0.7789        0.1089
+   0.7500        0.6686              0.8287        0.0787
+   0.8500        0.5838              0.8812        0.0312
+   0.9000        0.4925              0.9133        0.0133
+   0.9500        0.3504              0.9532        0.0032
+   0.9900        0.1520              0.9877       -0.0023
+
+  A positive coverage_gap means the interval is too wide (over-stocking);
+  negative means too narrow (stockouts). On intermittent data the low
+  quantiles over-cover badly because the true quantile is exactly 0.
+
+all outputs written to C:\Users\tagor\OneDrive\Desktop\Placements\projects\p2-demand-forecasting\reports

@@ -1,0 +1,9 @@
+lightgbm>=4.3
+numpy>=1.26
+pandas>=2.2
+scikit-learn>=1.4
+statsmodels>=0.14
+torch>=2.2
+pytest>=8.0
+# optional, enables the foundation-model arm:
+# chronos-forecasting
